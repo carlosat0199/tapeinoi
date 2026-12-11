@@ -1,0 +1,90 @@
+﻿:root {
+  --paper: #f8f6f1;
+  --sand: #e6ecf0;
+  --ink: #2b3a4a;
+  --muted: #465767;
+  --blue: #2b3a4a;
+  --line: #c5ced5;
+}
+html { scroll-padding-top: var(--header-height, 76px); }
+header { position: sticky; top: 0; z-index: 20; background: var(--paper); }
+header .wrap, footer .wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  header .wrap, footer .wrap { width: calc(100% - 36px); }
+  header nav { width: 100%; }
+}
+header { border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 18px; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; font: bold 1.65rem Georgia, serif; text-decoration: none; }
+.brand img { width: 42px; height: 40px; object-fit: contain; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+nav a { font-size: .92rem; font-weight: 650; }
+nav a {
+  padding: .5rem .65rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+nav a:hover, nav a:focus-visible { background: var(--sand); }
+nav .nav-cta { background: var(--blue); color: white; padding-inline: .85rem; }
+nav .nav-cta:hover, nav .nav-cta:focus-visible { background: #40566d; }
+footer .bar { padding-block: 14px; gap: 8px 24px; }
+footer .brand { font-size: 1.15rem; }
+footer .brand img { width: 30px; height: 28px; }
+footer .legal-links { gap: 2px 14px; }
+footer .legal-links a {
+  padding: 4px 0;
+  border-radius: 0;
+  color: var(--muted);
+  font-size: .79rem;
+  font-weight: 500;
+}
+footer .legal-links a:hover, footer .legal-links a:focus-visible {
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+}
+footer .legal-links .instagram-link {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+footer .legal-links .instagram-link:hover { background: var(--sand); }
+.instagram-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+}
+.instagram-icon::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.instagram-icon::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+header nav .language-switch {
+  margin-inline-start: .2rem;
+  padding: .3rem .45rem;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 650;
+}

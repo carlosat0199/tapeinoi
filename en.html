@@ -1,0 +1,368 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tapeinoi is a humanitarian aid association working in Ukraine. Learn about our work, our missions and how to help.">
+<title>Tapeinoi | Humanitarian aid in Ukraine</title>
+<link rel="icon" type="image/png" href="logo-tapeinoi.png">
+<link rel="stylesheet" href="site-shell.css">
+<script src="site-shell.js" defer></script>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f6f1;
+  --sand: #e6ecf0;
+  --card: #fdfbf7;
+  --ink: #2B3A4A;
+  --muted: #465767;
+  --blue: #2B3A4A;
+  --line: #c5ced5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.action { font-size: .92rem; font-weight: 650; }
+.action { text-underline-offset: .26em; }
+section { padding-block: clamp(42px, 7vw, 88px); }
+section[id] { scroll-margin-top: 16px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 64px); }
+.hero { align-items: start; padding-top: clamp(24px, 4vw, 48px); }
+.hero > .photo { align-self: center; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.052em; line-height: 1.04; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.85rem, 6.4vw, 5.8rem); }
+h2 { font-size: clamp(2.4rem, 5vw, 4.25rem); }
+h3 { line-height: 1.28; margin: 0 0 .4rem; }
+p { color: var(--muted); margin: 0 0 .85rem; max-width: 58ch; }
+.kicker { margin-bottom: 14px; color: var(--blue); font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.lead { margin-block: 14px; color: var(--ink); font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 600; }
+.button { display: inline-block; margin-top: 12px; padding: 11px 20px; border-radius: 100px; background: var(--blue); color: white; text-decoration: none; font-weight: 650; }
+.button:hover { background: #40566d; }
+.band { background: var(--sand); }
+.photo { margin: 0; border-radius: 22px; overflow: hidden; background: var(--sand); }
+.photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.photo.secondary img { aspect-ratio: 4/3; object-position: center 44%; }
+
+.photo.team img { aspect-ratio: 4/3; object-position: center 34%; }
+.mission-details { margin-top: 26px; }
+.mission-photos { display: grid; margin-top: 24px; }
+.mission-photos img { height: clamp(180px, 30vw, 350px); aspect-ratio: auto; }
+.mission-van { align-self: center; }
+.mission-van img { object-position: center 72%; }
+.photo.supplies img { aspect-ratio: 16/9; }
+.mission-stat {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: clamp(12px, 2.5vw, 22px);
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px auto;
+  padding: clamp(10px, 2vw, 17px) clamp(18px, 4vw, 32px);
+  border-radius: 20px;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 8px 18px rgb(43 58 74 / 15%);
+}
+.mission-stat strong {
+  display: block;
+  flex: 0 0 1.2ch;
+  height: 1.1em;
+  overflow: hidden;
+  font: clamp(3.2rem, 6vw, 4.65rem)/1.1 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  align-self: center;
+  translate: 0 -0.055em;
+  text-align: center;
+}
+.mission-stat strong + span {
+  text-align: center;
+  font-size: clamp(1.05rem, 2.6vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+.mission-stat .reel, .mission-stat .reel > span { display: block; }
+.mission-stat .reel > span { height: 1.1em; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  nav a, .button { transition: background-color 180ms ease, color 180ms ease; }
+}
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; margin-block: 14px 28px; }
+.card { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.card h4 { margin: 0 0 .4rem; line-height: 1.28; }
+.card p:last-child { margin-bottom: 0; }
+.card .action { margin-top: auto; padding-top: 9px; color: var(--blue); }
+.subhead { margin-top: 24px; }
+.email { display: inline-block; margin-bottom: 14px; overflow-wrap: anywhere; color: var(--blue); font-weight: 700; text-underline-offset: .26em; }
+
+@media (max-width: 740px) {
+  .wrap { width: calc(100% - 36px); }
+  header nav { width: 100%; }
+  .split { grid-template-columns: 1fr; }
+
+
+}
+.contact-card {
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  min-width: 0;
+}
+.contact-card .email { display: block; margin-block: .35rem .7rem; }
+.about-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+.about-layout > div { grid-column: 2; grid-row: 1; }
+.about-layout > .photo { grid-column: 1; grid-row: 1; }
+.about-layout .team img { aspect-ratio: 5/4; object-position: center 32%; }
+@media (max-width: 740px) {
+  .about-layout { grid-template-columns: minmax(0, 1fr); }
+  .about-layout > div, .about-layout > .photo { grid-column: auto; grid-row: auto; }
+}
+.contact-privacy { margin: 12px 0 0; font-size: .85rem; }
+
+.contact-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.contact-mark { flex: 0 0 auto; object-fit: contain; }
+#colabora > .cards { margin-top: clamp(24px, 3vw, 36px); }
+</style>
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+</head>
+<body id="inicio">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><img src="logo-tapeinoi.png" width="42" height="40" alt="">Tapeinoi</a>
+    <nav aria-label="Main navigation">
+      <a href="#inicio">Home</a>
+      <a href="#quienes">About us</a>
+      <a href="#labor">Our work</a>
+      <a href="#misiones">Our missions</a>
+      <a class="nav-cta" href="#colabora">Get involved</a>
+      <a class="language-switch" href="index.html" lang="es" hreflang="es" aria-label="Español">ES</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap split hero" aria-labelledby="portada">
+    <div>
+      <p class="kicker">Humanitarian aid association</p>
+      <h1 id="portada">Humanitarian aid in Ukraine</h1>
+      <p class="lead">We deliver medical supplies and essential goods to communities affected by the war.</p>
+      <p>During missions, we live in the areas where we work so we can understand what each community needs and support people throughout our stay.</p>
+      <a class="button" href="#colabora">Support Tapeinoi <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="photo"><img src="tapeinoi-mision.jpg" alt="Tapeinoi team group photo during a mission" fetchpriority="high"></figure>
+  </section>
+  <section class="band" id="quienes" aria-labelledby="titulo-quienes">
+    <div class="wrap split about-layout">
+      <div>
+        <h2 id="titulo-quienes">About us</h2>
+        <p class="lead">Tapeinoi was founded to continue the work our team was already doing in Ukraine.</p>
+        <p>Before the association was formed, the team made nine trips to deliver aid and support people affected by the war.</p>
+        <p>The association provides a structure for that work and helps us organise future missions.</p>
+      </div>
+      <figure class="photo team"><img src="tapeinoi-equipo.jpg" alt="Two Tapeinoi team members beside a van" loading="lazy"></figure>
+    </div>
+  </section>
+  <section class="wrap" id="labor" aria-labelledby="titulo-labor">
+    <div class="split">
+      <div>
+        <h2 id="titulo-labor">Our work</h2>
+        <p class="lead">We direct aid to people and institutions that struggle to access basic resources.</p>
+        <p>We have provided aid across Ukraine, including communities near the front line in Kharkiv and the Donbas.</p>
+        <p>The team has also helped evacuate civilians and recover the remains of people who died.</p>
+      </div>
+      <figure class="photo secondary"><img src="tapeinoi-suministros.jpeg" alt="A Tapeinoi team member unloads a box of supplies from a van" loading="lazy"></figure>
+    </div>
+    <h3 class="subhead">Who we support</h3>
+    <div class="cards">
+      <article class="card"><h4>Orphanages</h4><p>We support centres that care for children in vulnerable circumstances.</p></article>
+      <article class="card"><h4>Care homes</h4><p>We deliver supplies to centres that care for older people.</p></article>
+      <article class="card"><h4>Shelters</h4><p>We provide medical supplies and essential goods.</p></article>
+      <article class="card"><h4>Affected communities</h4><p>We deliver aid to communities directly affected by the war.</p></article>
+    </div>
+  </section>
+  <section class="band" id="misiones" aria-labelledby="titulo-misiones">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 id="titulo-misiones">Our missions</h2>
+          <p class="mission-stat" aria-label="9 completed missions to Ukraine"><strong aria-hidden="true">9</strong><span aria-hidden="true">completed missions to Ukraine</span></p>
+          <p>Missions usually last about three months. During that time, the team lives in the areas where it works, distributes supplies and buys more in Ukraine as needed.</p>
+          <p>Staying locally allows us to listen to people, understand their needs and keep in touch throughout the mission.</p>
+        </div>
+        <figure class="photo mission-van"><img src="tapeinoi-furgoneta.jpeg" alt="Van loaded with boxes and essential supplies" loading="lazy"></figure>
+      </div>
+      <div class="mission-details" aria-labelledby="trabajo-misiones">
+        <h3 id="trabajo-misiones">What we do during a mission</h3>
+        <div class="cards">
+          <article class="card">
+            <h4>Delivering supplies</h4>
+            <p>We distribute medical supplies and essential goods to orphanages, care homes, shelters and communities affected by the war.</p>
+          </article>
+          <article class="card">
+            <h4>Buying supplies in Ukraine</h4>
+            <p>As we distribute supplies, we buy more locally to replenish the items most needed.</p>
+          </article>
+          <article class="card">
+            <h4>Support on the ground</h4>
+            <p>The team has also helped evacuate civilians and recover the remains of people who died.</p>
+          </article>
+        </div>
+      </div>
+      <div class="mission-photos">
+        <figure class="photo"><img src="tapeinoi-carretera.jpg" alt="Road seen from inside a vehicle" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" id="colabora" aria-labelledby="titulo-colabora">
+    <div class="split">
+      <div>
+        <h2 id="titulo-colabora">Support Tapeinoi</h2>
+        <p class="lead">Contributions fund travel and the purchase of supplies in Ukraine.</p>
+        <p>You can make a one-off donation, contribute regularly or help through your organisation.</p>
+      </div>
+      <figure class="photo supplies"><img src="tapeinoi-material.jpg" alt="Boxes and bags of supplies ready for distribution" loading="lazy"></figure>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3>Financial donation</h3>
+        <p>Make a one-off contribution towards transport and supplies.</p>
+        <a class="action" href="mailto:asociaciontapeinoi@gmail.com?subject=Financial%20donation">Ask how to donate <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <h3>Regular supporter</h3>
+        <p>Support the missions with a monthly or fortnightly contribution.</p>
+        <a class="action" href="mailto:asociaciontapeinoi@gmail.com?subject=Regular%20supporter">Become a regular supporter <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <h3>Organisational partnerships</h3>
+        <p>Hospitals, associations and other organisations can contribute medical supplies, essential goods or funds.</p>
+        <a class="action" href="mailto:asociaciontapeinoi@gmail.com?subject=Organisational%20partnership">Discuss a partnership <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section class="band" id="contacto" aria-labelledby="titulo-contacto">
+    <div class="wrap split">
+      <div>
+        <h2 id="titulo-contacto">Contact</h2>
+        <p class="lead">Get in touch with the Tapeinoi team.</p>
+        <p>Email us if you have questions about our missions, would like to donate or are interested in working with us through your organisation.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-heading"><h3>Email address</h3><img src="logo-tapeinoi.png" width="38" height="36" alt="" class="contact-mark"></div>
+        <a class="email" href="mailto:asociaciontapeinoi@gmail.com">asociaciontapeinoi@gmail.com</a>
+        <a class="button" href="mailto:asociaciontapeinoi@gmail.com">Email us <span aria-hidden="true">↗</span></a>
+        <p class="contact-privacy"><a href="legal-en.html#privacidad">How we handle your data</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><img src="logo-tapeinoi.png" width="42" height="40" alt="">Tapeinoi</a>
+    <nav class="legal-links" aria-label="Footer links">
+      <a href="legal-en.html#aviso-legal">Legal notice</a>
+      <a href="legal-en.html#privacidad">Privacy</a>
+      <a href="legal-en.html#cookies">Cookies</a>
+      <a class="instagram-link" href="https://www.instagram.com/misionucraniaesp?avpt=MXQ2OWRsNmk3djFvcw==" aria-label="Tapeinoi on Instagram"><span class="instagram-icon" aria-hidden="true"></span></a>
+    </nav>
+  </div>
+</footer>
+<script>
+  function createScrollReveals() {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
+
+    const blocks = document.querySelectorAll([
+      "#quienes .split > *",
+      "#labor .split > *",
+      "#labor > .subhead",
+      "#labor .cards > article",
+      "#misiones .split > *",
+      "#misiones .mission-details > h3",
+      "#misiones .mission-details .card",
+      "#misiones .mission-photos",
+      "#colabora .split > *",
+      "#colabora .cards > article",
+      "#contacto .split > div"
+    ].join(", "));
+
+    const running = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (motion.matches || entry.target.contains(document.activeElement)) continue;
+
+        const animation = entry.target.animate(
+          [{ opacity: 0.45, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+          { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        running.add(animation);
+        const forget = () => running.delete(animation);
+        animation.addEventListener("finish", forget);
+        animation.addEventListener("cancel", forget);
+      }
+    }, { rootMargin: "0px 0px -24px 0px" });
+
+    for (const block of blocks) {
+      if (block.getBoundingClientRect().top >= window.innerHeight) observer.observe(block);
+    }
+
+    motion.addEventListener("change", () => {
+      if (!motion.matches) return;
+      observer.disconnect();
+      for (const animation of running) animation.cancel();
+    });
+  }
+
+  function animateMissionCount() {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const number = document.querySelector(".mission-stat strong");
+    if (motion.matches || !number || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
+
+    const total = Number(number.textContent);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (motion.matches) return;
+
+      const reel = document.createElement("span");
+      reel.className = "reel";
+      for (let digit = 0; digit <= total; digit += 1) {
+        const row = document.createElement("span");
+        row.textContent = String(digit);
+        reel.append(row);
+      }
+      number.replaceChildren(reel);
+
+      const distance = reel.lastElementChild.offsetTop - reel.firstElementChild.offsetTop;
+      const spin = reel.animate(
+        [
+          { transform: "translateY(0)", offset: 0, easing: "cubic-bezier(0.28, 0.60, 0.60, 0.95)" },
+          { transform: "translateY(" + (-distance * 0.78) + "px)", offset: 0.48, easing: "cubic-bezier(0.12, 0.48, 0.30, 1)" },
+          { transform: "translateY(" + -distance + "px)", offset: 1 }
+        ],
+        { duration: 850, fill: "forwards" }
+      );
+      const reduceMotion = () => {
+        if (motion.matches) spin.cancel();
+      };
+      const settle = () => {
+        number.textContent = String(total);
+        motion.removeEventListener("change", reduceMotion);
+      };
+      spin.addEventListener("finish", settle, { once: true });
+      spin.addEventListener("cancel", settle, { once: true });
+      motion.addEventListener("change", reduceMotion);
+    }, { threshold: 0.5 });
+
+    observer.observe(number);
+  }
+  createScrollReveals();
+  animateMissionCount();
+</script>
+</body>
+</html>
