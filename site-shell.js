@@ -31,3 +31,8 @@ if (menuToggle && primaryNav) {
   });
   mobileLayout.addEventListener("change", () => setMenuOpen(false));
 }
+
+if (/^https?:$/.test(location.protocol) && /\/index\.html$/.test(location.pathname)) {
+  const cleanPath = location.pathname.slice(0, -"index.html".length);
+  history.replaceState(history.state, "", cleanPath + location.search + location.hash);
+}
