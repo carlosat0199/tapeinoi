@@ -309,10 +309,14 @@ p { color: var(--muted); margin: 0 0 .85rem; max-width: 58ch; }
         observer.unobserve(entry.target);
         if (motion.matches || entry.target.contains(document.activeElement)) continue;
 
-        const animation = entry.target.animate(
-          [{ opacity: 0.45, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
-          { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-        );
+        const mobile = window.matchMedia("(max-width: 760px)").matches;
+        const frames = mobile
+          ? [{ opacity: 0.78 }, { opacity: 1 }]
+          : [{ opacity: 0.45, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }];
+        const animation = entry.target.animate(frames, {
+          duration: mobile ? 220 : 460,
+          easing: mobile ? "ease-out" : "cubic-bezier(0.22, 1, 0.36, 1)"
+        });
         running.add(animation);
         const forget = () => running.delete(animation);
         animation.addEventListener("finish", forget);
