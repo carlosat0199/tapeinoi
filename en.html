@@ -125,6 +125,18 @@ p { color: var(--muted); margin: 0 0 .85rem; max-width: 58ch; }
 .contact-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .contact-mark { flex: 0 0 auto; object-fit: contain; }
 #colabora > .cards { margin-top: clamp(24px, 3vw, 36px); }
+@media (max-width: 760px) {
+  section { padding-block: 34px; }
+  .hero { padding-top: 23px; }
+  .split { gap: 20px; }
+  h1 { font-size: clamp(2.35rem, 9.4vw, 3.9rem); }
+  h2 { font-size: clamp(2.05rem, 7.5vw, 3rem); }
+  .photo { border-radius: 16px; }
+  .photo img { max-height: 360px; }
+  .cards { gap: 10px; margin-bottom: 12px; }
+  .card { padding: 16px; }
+  .mission-photos { margin-top: 18px; }
+}
 </style>
 <link rel="alternate" hreflang="es" href="index.html">
 <link rel="alternate" hreflang="en" href="en.html">
@@ -132,8 +144,9 @@ p { color: var(--muted); margin: 0 0 .85rem; max-width: 58ch; }
 <body id="inicio">
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#inicio"><img src="logo-tapeinoi.png" width="42" height="40" alt="">Tapeinoi</a>
-    <nav aria-label="Main navigation">
+    <a class="brand" aria-label="Tapeinoi" href="#inicio"><img src="logo-tapeinoi.png" width="42" height="40" alt=""><span class="brand-name">Tapeinoi</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="primary-navigation" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    <nav id="primary-navigation" aria-label="Main navigation">
       <a href="#inicio">Home</a>
       <a href="#quienes">About us</a>
       <a href="#labor">Our work</a>
